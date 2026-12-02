@@ -89,7 +89,7 @@
       'aria-label': options.closeButtonLabel,
       'title': options.closeButtonLabel
     }).click(function () {
-      self.trigger('closed');
+      self.trigger('closed', {refocus: true});
     }).keydown(function (e) {
       if (e.which === 32 || e.which === 13) {
         self.trigger('closed', {refocus: true});
