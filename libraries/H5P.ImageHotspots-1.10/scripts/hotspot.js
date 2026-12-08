@@ -333,8 +333,7 @@
   ImageHotspots.Hotspot.prototype.setTitle = function (title) {
     title = this.htmlDecode(title);
 
-    const index = this.$element.parent().find('button').index(this.$element);
-    const content = this.options.hotspots[index].content;
+    const content = this.config.content;
     let hasAudioVideo = false;
     for (let item of content) {
       if (item.library.includes('Video') || item.library.includes('Audio')) {
