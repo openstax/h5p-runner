@@ -111,10 +111,10 @@ H5P.ImageHotspots = (function ($, EventDispatcher) {
     };
 
     // Hotspots should be read as a group to a screenreader
-    this.$hotspotList = $('<ul/>', {
-      'class': 'h5p-image-hotspot-list'
+    this.$hotspotsList = $('<ul/>', {
+      'class': 'h5p-image-hotspots-list'
     });
-    this.$hotspotContainer.append(this.$hotspotList);
+    this.$hotspotContainer.append(this.$hotspotsList);
 
     // Add hotspots
     var numHotspots = this.options.hotspots.length;
@@ -147,7 +147,7 @@ H5P.ImageHotspots = (function ($, EventDispatcher) {
         var hotspot = new ImageHotspots.Hotspot(this.options.hotspots[i], this.options, this.id, isSmallDevice, self);
         var wrapper = $('<li/>');
         hotspot.appendTo(wrapper);
-        wrapper.appendTo(this.$hotspotList);
+        wrapper.appendTo(this.$hotspotsList);
         var hotspotTitle = this.options.hotspots[i].header ? this.options.hotspots[i].header
           : this.options.hotspotNumberLabel.replace('#num', (i + 1).toString());
         hotspot.setTitle(hotspotTitle);
