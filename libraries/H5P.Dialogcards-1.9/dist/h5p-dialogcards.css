@@ -338,14 +338,14 @@
 }
 
 .h5p-dialogcards .h5p-joubelui-button.h5p-dialogcards-answer-button.incorrect.h5p-dialogcards-quick-progression {
-  border: 2px solid #d95354;
-  color: #d95354;
-  text-decoration: none solid rgb(217, 83, 84);
+  border: 2px solid #c0393a;
+  color: #c0393a;
+  text-decoration: none solid rgb(192, 57, 58);
 }
 
 .h5p-dialogcards .h5p-joubelui-button.h5p-dialogcards-answer-button.incorrect.h5p-dialogcards-quick-progression:hover {
   color: #fff;
-  background-color: #d95354;
+  background-color: #c0393a;
 }
 
 .h5p-dialogcards .h5p-joubelui-button.h5p-dialogcards-footer-button {
