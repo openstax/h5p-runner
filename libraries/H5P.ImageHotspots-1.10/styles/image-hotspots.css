@@ -257,8 +257,8 @@
   box-shadow: 0px 0px 8px 0px rgba(0,0,0,0.4);
 }
 .h5p-content:not(.using-mouse) .h5p-image-hotspot-close-popup-button:focus {
-  border-color: rgba(0,0,0,0.4);
-  outline: none;
+  outline: 2px solid #000;
+  outline-offset: 2px;
 }
 
 .h5p-image-hotspots-overlay {
