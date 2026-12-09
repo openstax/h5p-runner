@@ -57,8 +57,9 @@
 }
 
 .h5p-content:not(.using-mouse) .h5p-image-hotspot:focus {
-  outline: none;
-  border-color: #555;
+  outline: 2px solid #000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
 }
 
 .h5p-image-hotspot.active,
