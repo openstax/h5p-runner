@@ -96,13 +96,14 @@
   };
 
   /**
-   * Append the hotspot to a container
+   * Append the hotspot to a list item in the hotspot list
    * @public
-   * @param {H5P.jQuery} $container
+   * @param {H5P.jQuery} $container Element popups are sized against
+   * @param {H5P.jQuery} $list
    */
-  ImageHotspots.Hotspot.prototype.appendTo = function ($container) {
+  ImageHotspots.Hotspot.prototype.appendTo = function ($container, $list) {
     this.$container = $container;
-    this.$element.appendTo($container);
+    $('<li/>').append(this.$element).appendTo($list);
   };
 
   /**
