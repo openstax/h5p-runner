@@ -96,13 +96,14 @@
   };
 
   /**
-   * Append the hotspot to a container
+   * Append the hotspot to a list item in the hotspot list
    * @public
-   * @param {H5P.jQuery} $container
+   * @param {H5P.jQuery} $container Element popups are sized against
+   * @param {H5P.jQuery} $list
    */
-  ImageHotspots.Hotspot.prototype.appendTo = function ($container) {
+  ImageHotspots.Hotspot.prototype.appendTo = function ($container, $list) {
     this.$container = $container;
-    this.$element.appendTo($container);
+    $('<li/>').append(this.$element).appendTo($list);
   };
 
   /**
@@ -333,8 +334,7 @@
   ImageHotspots.Hotspot.prototype.setTitle = function (title) {
     title = this.htmlDecode(title);
 
-    const index = this.$element.parent().find('button').index(this.$element);
-    const content = this.options.hotspots[index].content;
+    const content = this.config.content;
     let hasAudioVideo = false;
     for (let item of content) {
       if (item.library.includes('Video') || item.library.includes('Audio')) {
