@@ -33,6 +33,7 @@
     var popupLeft = 0;
     var popupWidth = 0;
     var toTheLeft = false;
+    var inertElements = [];
 
     if (fullscreen) {
       popupWidth = 100;
@@ -89,13 +90,33 @@
       'aria-label': options.closeButtonLabel,
       'title': options.closeButtonLabel
     }).click(function () {
-      self.trigger('closed');
+      self.trigger('closed', {refocus: true});
     }).keydown(function (e) {
       if (e.which === 32 || e.which === 13) {
         self.trigger('closed', {refocus: true});
         return false;
       }
     }).appendTo(this.$popup);
+
+    // tab trap the popup
+    this.$popup.keydown(function (e) {
+      // close on escape
+      if (e.which === 27) {
+        self.trigger('closed', {refocus: true});
+        return false;
+      }
+      if (e.which !== 9) {
+        return;
+      }
+      if (!e.shiftKey && e.target === self.$closeButton[0]) {
+        self.$popup.focus();
+        return false;
+      }
+      if (e.shiftKey && e.target === self.$popup[0]) {
+        self.$closeButton.focus();
+        return false;
+      }
+    });
 
     if (!header) {
       self.$popupContent.addClass('h5p-image-hotspot-popup-content-no-header');
@@ -167,6 +188,16 @@
      */
     self.show = function () {
 
+      // inert everything except the popup
+      for (let element = self.$popupBackground[0]; element !== document.body; element = element.parentElement) {
+        for (const sibling of element.parentElement.children) {
+          if (sibling !== element && !sibling.inert) {
+            sibling.inert = true;
+            inertElements.push(sibling);
+          }
+        }
+      }
+
       if (!fullscreen) {
 
         self.resize();
@@ -198,6 +229,10 @@
     };
 
     self.hide = function () {
+      inertElements.forEach(function (element) {
+        element.inert = false;
+      });
+      inertElements = [];
       self.$popupBackground.remove();
     };
   };

@@ -80,6 +80,12 @@ H5P.ActionBar = (function ($, EventDispatcher) {
       hasActions = true;
     }
 
+    // keep screen readers from announcing a single item as a list
+    if ($actions.children().length === 1) {
+      $actions.attr('role', 'none');
+      $actions.children().attr('role', 'none');
+    }
+
     /**
      * Returns a reference to the dom element
      *
